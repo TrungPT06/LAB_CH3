@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách sản phẩm</title>
+</head>
+<body>
+<h1>Danh sách sản phẩm</h1>
+
+<!-- Form tìm kiếm theo tên -->
+<form action="/products/search" method="get">
+    <input type="text" name="keyword" th:value="${keyword}" placeholder="Nhập tên sản phẩm...">
+    <button type="submit">Tìm kiếm</button>
+    <a href="/products">Xem tất cả</a>
+</form>
+
+<br>
+<a href="/products/add">+ Thêm sản phẩm mới</a>
+
+<br><br>
+
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th>ID</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá (VNĐ)</th>
+        <th>Chi tiết</th>
+        <th>Sửa</th>
+        <th>Xóa</th>
+    </tr>
+    <tr th:each="product : ${products}">
+        <td th:text="${product.id}"></td>
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.price}"></td>
+        <td>
+            <a th:href="@{/products/{id}(id=${product.id})}">Xem</a>
+        </td>
+        <td>
+            <a th:href="@{/products/edit/{id}(id=${product.id})}">Sửa</a>
+        </td>
+        <td>
+            <form th:action="@{/products/delete/{id}(id=${product.id})}" method="post"
+                  onsubmit="return confirm('Bạn có chắc muốn xóa sản phẩm này?')">
+                <button type="submit">Xóa</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(products)}">
+        <td colspan="6" style="text-align:center;">Không tìm thấy sản phẩm nào.</td>
+    </tr>
+</table>
+</body>
+</html>

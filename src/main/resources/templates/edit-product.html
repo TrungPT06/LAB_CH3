@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sửa sản phẩm</title>
+</head>
+<body>
+<h1>Sửa sản phẩm</h1>
+
+<form th:action="@{/products/edit/{id}(id=${product.id})}" th:object="${product}" method="post">
+    <label>Tên sản phẩm:</label>
+    <input type="text" th:field="*{name}">
+    <span th:errors="*{name}" style="color:red;"></span>
+    <br><br>
+
+    <label>Giá:</label>
+    <input type="number" th:field="*{price}" step="1000">
+    <span th:errors="*{price}" style="color:red;"></span>
+    <br><br>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<br>
+<a href="/products">Quay lại danh sách</a>
+</body>
+</html>
